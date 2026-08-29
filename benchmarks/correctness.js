@@ -22,6 +22,9 @@ function extractBlocks(text) {
   const matches = [...text.matchAll(/```(\w*)\r?\n([\s\S]*?)```/g)];
   // ponytail: terse models often answer with bare, unfenced code. Treat the whole
   // response as one block so the gate scores the code instead of reporting "no block".
+  // ceiling: an unfenced answer mixing prose and code parses as one block and
+  // false-fails. upgrade: extract code spans heuristically if unfenced false-fails
+  // ever show up in benchmark results.
   if (matches.length === 0 && text.trim()) return [{ lang: '', code: text }];
   return matches.map((m) => ({ lang: (m[1] || '').toLowerCase(), code: m[2] }));
 }

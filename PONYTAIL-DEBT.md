@@ -24,7 +24,7 @@ name no revisit condition — those are the silent-rot candidates.
 
 ## hooks/ponytail-runtime.js
 
-- `:8` — Copilot detected by sniffing `.vscode/agent-plugins` in CLAUDE_PLUGIN_ROOT (#528). ceiling: breaks if VS Code changes its install layout. `no-trigger` — silent-rot candidate.
+- `:8` — Copilot detected by sniffing `.vscode/agent-plugins` in CLAUDE_PLUGIN_ROOT (#528). ceiling: layout sniffing breaks silently if VS Code moves agent-plugins. upgrade: drop the sniff once Copilot sets COPILOT_PLUGIN_DATA (or any explicit marker env) itself.
 
 ## hooks/ponytail-mode-tracker.js
 
@@ -44,7 +44,7 @@ name no revisit condition — those are the silent-rot candidates.
 ## benchmarks
 
 - `agentic/tasks.py:394` — full-string-anchored regex rejects newline injection. `no-trigger` (justification, no upgrade path).
-- `correctness.js:23` — unfenced response treated as one code block. ceiling: prose-only answers get scored as code. `no-trigger` — silent-rot candidate.
+- `correctness.js:23` — unfenced response treated as one code block. ceiling: mixed prose+code unfenced answers parse as one block and false-fail. upgrade: heuristic code-span extraction if unfenced false-fails show up in results.
 - `correctness.js:50` — python/python3 probed once at load. ceiling: no re-detection mid-run. `no-trigger`.
 - `robustness-audit.js:11` — same probe pattern, mirrors correctness.js. `no-trigger`.
 
@@ -55,10 +55,11 @@ name no revisit condition — those are the silent-rot candidates.
 
 ---
 
-**19 markers, 15 with no trigger.**
+**19 markers, 13 with no trigger.**
 
 Rot-risk headline: most markers here are *why* annotations rather than the
-`ceiling, upgrade path` form SKILL.md prescribes — only 4 of 19 name a revisit
-condition. The invariants (#377 ×3) and host constraints won't rot;
-`hooks/ponytail-runtime.js:8` and `benchmarks/correctness.js:23` are the
-genuine silent-rot candidates.
+`ceiling, upgrade path` form SKILL.md prescribes — 6 of 19 name a revisit
+condition. The two genuine silent-rot candidates (`hooks/ponytail-runtime.js:8`,
+`benchmarks/correctness.js:23`) were given explicit ceilings and upgrade
+triggers on 2026-08-29; the remaining `no-trigger` rows are invariants and
+host constraints with low rot risk.

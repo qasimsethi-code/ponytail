@@ -9,7 +9,9 @@ const STATE_FILE = '.ponytail-active';
 // CLAUDE_PLUGIN_ROOT, pointed at an install path under .vscode/agent-plugins/
 // (#528). Without this fallback isCopilot was false, so ponytail assumed
 // native Claude Code and emitted the statusline nudge, which VS Code Copilot
-// doesn't read.
+// doesn't read. ceiling: layout sniffing — breaks silently if VS Code moves
+// agent-plugins. upgrade: drop the sniff once Copilot sets COPILOT_PLUGIN_DATA
+// (or any explicit marker env) itself.
 function isVsCodeCopilotRoot(pluginRoot) {
   if (!pluginRoot) return false;
   return pluginRoot.split(/[\\/]+/).includes('agent-plugins') &&
